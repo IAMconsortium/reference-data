@@ -52,7 +52,7 @@ Primary energy consumption by country, in total and by source (coal, gas, oil, h
 from the Energy Institute Statistical Review of World Energy and Smil (2017),
 with major processing by Our World in Data (downloaded on December 26, 2026).
 This package provides the data for 2010-2025 in EJ/yr, converted from TWh/yr, for all countries
-with full country names from `nomenclature.countries`
+with full country names from `nomenclature.countries`, and the `World` total reported by OWID
 ([`owid-energy-use.ipynb`](reference_data/raw/OWID-energy-mix/owid-energy-use.ipynb)).
 
 > Energy Institute - Statistical Review of World Energy (2026); Smil (2017) - with major processing by Our World in Data.
