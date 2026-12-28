@@ -18,7 +18,18 @@ class Source:
     doi: str | None = None
 
 
-SOURCES: dict[str, Source] = {}
+SOURCES: dict[str, Source] = {
+    "CEDS-2025": Source(
+        filename="CEDS-2025-key-species-emissions.csv",
+        citation=(
+            "Hoesly, R., et al. (2025). CEDS (Version v2025.03.18). "
+            "Zenodo. https://doi.org/10.5281/zenodo.15059443"
+        ),
+        license="CC-BY 4.0",
+        url="https://doi.org/10.5281/zenodo.15059443",
+        doi="10.5281/zenodo.15059443",
+    ),
+}
 
 
 class ReferenceData(BaseModel):
@@ -31,7 +42,7 @@ class ReferenceData(BaseModel):
 
     Examples
     --------
-    >>> ReferenceData(name="<name>").df
+    >>> ReferenceData(name="CEDS-2025").df
     <class 'pyam.core.IamDataFrame'> ...
     """
 
