@@ -35,7 +35,7 @@ This package provides the CO2 emissions by country and sector for 2010-2023 in M
 parsed from `CO2_CEDS_estimates_by_country_sector_v_2025_03_18.csv` in the archive `CEDS_v_2025_03_18_aggregate.zip`
 ([`ceds-co2-emissions.ipynb`](reference_data/raw/CEDS/ceds-co2-emissions.ipynb)).
 The CEDS sectors are mapped to the `Emissions|CO2|*` variables of the common-definitions,
-including international bunkers and the aggregates `Emissions|CO2|Energy`
+including the aggregates `Emissions|CO2|Energy`
 and `Emissions|CO2|Energy and Industrial Processes`.
 Country codes are mapped to full country names using `nomenclature.countries`;
 emissions not attributed to any country (international shipping and aviation) are reported
