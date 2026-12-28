@@ -31,12 +31,14 @@ document how each file is translated to the IAMC format.
 
 Surface flux data by species, country, sector, and fuel produced by the March 18, 2025 release
 of the Community Emissions Data System (CEDS), with time series from 1750 to 2023.
-This package provides the CO2 emissions by country and sector for 2010-2023 in Mt CO2/yr,
-parsed from `CO2_CEDS_estimates_by_country_sector_v_2025_03_18.csv` in the archive `CEDS_v_2025_03_18_aggregate.zip`
-([`ceds-co2-emissions.ipynb`](reference_data/raw/CEDS/ceds-co2-emissions.ipynb)).
-The CEDS sectors are mapped to the `Emissions|CO2|*` variables of the common-definitions,
-including the aggregates `Emissions|CO2|Energy`
-and `Emissions|CO2|Energy and Industrial Processes`.
+This package provides the CO2, CH4 and N2O emissions by country and sector for 2010-2023
+(in Mt CO2/yr, Mt CH4/yr and kt N2O/yr),
+parsed from the `{CO2,CH4,N2O}_CEDS_estimates_by_country_sector_v_2025_03_18.csv` files in the archive `CEDS_v_2025_03_18_aggregate.zip`
+([`ceds-key-species-emissions.ipynb`](reference_data/raw/CEDS/ceds-key-species-emissions.ipynb)).
+The CEDS sectors are mapped to the `Emissions|{species}|*` variables of the common-definitions,
+including the aggregates `Emissions|{species}|Energy`
+and `Emissions|{species}|Energy and Industrial Processes`.
+For CH4 and N2O, only variables up to level 3 are included (without the `Industrial Processes` and `Product Use` sub-categories) and the region `International` is omitted.
 Country codes are mapped to full country names using `nomenclature.countries`;
 emissions not attributed to any country (international shipping and aviation) are reported
 as the region `International`.

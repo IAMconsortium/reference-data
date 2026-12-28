@@ -20,7 +20,7 @@ class Source:
 
 SOURCES: dict[str, Source] = {
     "CEDS-2025": Source(
-        filename="CEDS-2025-co2-emissions.csv",
+        filename="CEDS-2025-key-species-emissions.csv",
         citation=(
             "Hoesly, R., et al. (2025). CEDS (Version v2025.03.18). "
             "Zenodo. https://doi.org/10.5281/zenodo.15059443"
