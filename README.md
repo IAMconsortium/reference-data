@@ -20,6 +20,58 @@ as used by the Scenario Compass Initiative.
 
 Visit https://scenariocompass.org for more information.
 
+## Data sources
+
+The processed datasets in `reference_data/data` are derived from third-party sources
+and are released under the license of the original data (not the MIT license of the code).
+The raw files are not tracked in this repository; the notebooks in `reference_data/raw`
+document how each file is translated to the IAMC format.
+
+### IEA World Energy Balances 2026
+
+Total energy supply (TES) by source for the World, from the IEA Energy Statistics Data Browser
+(downloaded on December 26, 2026). This package provides the primary energy supply
+by source (biomass, coal, gas, hydro, nuclear, oil, other renewables) for 2010-2024 in EJ/yr
+([`iea-energy-supply.ipynb`](reference_data/raw/IEA/iea-energy-supply.ipynb)).
+
+> IEA (2026). *World Energy Balances* [Data set]. International Energy Agency.
+> [https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser](https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser)
+
+Released under the [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.
+
+```python
+from reference_data import ReferenceData
+
+iea = ReferenceData(name="IEA-2026")
+iea.df  # a pyam.IamDataFrame
+```
+
+### Our World in Data energy use 2026
+
+Primary energy consumption by country, in total and by source (coal, gas, oil, hydropower, nuclear, solar, wind),
+from the Energy Institute Statistical Review of World Energy and Smil (2017),
+with major processing by Our World in Data (downloaded on December 26, 2026).
+This package provides the data for 2010-2025 in EJ/yr, converted from TWh/yr, for all countries
+with full country names from `nomenclature.countries`
+([`owid-energy-use.ipynb`](reference_data/raw/OWID-energy-mix/owid-energy-use.ipynb)).
+
+> Energy Institute - Statistical Review of World Energy (2026); Smil (2017) - with major processing by Our World in Data.
+> "Primary energy consumption" [dataset]. Energy Institute, "Statistical Review of World Energy";
+> Smil, "Energy Transitions: Global and National Perspectives" [original data].
+> [https://ourworldindata.org/grapher/energy-mix](https://ourworldindata.org/grapher/energy-mix)
+
+Released under the [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.
+
+```python
+from reference_data import ReferenceData
+
+owid = ReferenceData(name="OWID-2026")
+owid.df  # a pyam.IamDataFrame
+```
+
+The notebook [`primary-energy-comparison.ipynb`](reference_data/data/primary-energy-comparison.ipynb)
+compares the two datasets.
+
 ## Acknowledgement
 
 <img src="./docs/_static/iamc-logo.png" width="200" align="right" alt="IAMC logo" />
