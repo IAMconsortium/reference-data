@@ -1,4 +1,4 @@
-# Reference data for energy & climate scenarios
+# Reference data for energy systems & climate scenarios
 
 [![license](https://img.shields.io/badge/License-MIT-blue)](https://github.com/IAMconsortium/reference-data/blob/main/LICENSE)
 [![python](https://img.shields.io/badge/python-≥3.11,<3.15-blue?logo=python&logoColor=white)](https://github.com/IAMconsortium/scenariocompass)
