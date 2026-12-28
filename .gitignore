@@ -12,6 +12,9 @@ reference_data/raw/**/*.csv
 *zip
 *json
 
+# processed data files shipped with the package
+!reference_data/data/*.csv
+
 # Apple file system
 *.DS_STORE
 
