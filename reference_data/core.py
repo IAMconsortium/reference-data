@@ -18,7 +18,30 @@ class Source:
     doi: str | None = None
 
 
-SOURCES: dict[str, Source] = {}
+SOURCES: dict[str, Source] = {
+    "IEA-2026": Source(
+        filename="IEA-2026-primary-energy-by-source.csv",
+        citation="World Energy Balances. IEA (2026).",
+        license="CC-BY 4.0",
+        url=(
+            "https://www.iea.org/data-and-statistics/data-tools/"
+            "energy-statistics-data-browser?country=WORLD&fuel=Energy%20supply"
+            "&indicator=TESbySource"
+        ),
+    ),
+    "OWID-2026": Source(
+        filename="OWID-2026-energy-use.csv",
+        citation=(
+            "Energy Institute - Statistical Review of World Energy (2026); "
+            "Smil (2017) - with major processing by Our World in Data"
+        ),
+        license="CC-BY 4.0",
+        url=(
+            "https://ourworldindata.org/grapher/energy-mix"
+            "?country=SRB%7EOWID_AFR%7EHRV&source=total&metric=total"
+        ),
+    ),
+}
 
 
 class ReferenceData(BaseModel):
@@ -31,7 +54,7 @@ class ReferenceData(BaseModel):
 
     Examples
     --------
-    >>> ReferenceData(name="<name>").df
+    >>> ReferenceData(name="IEA-2026").df
     <class 'pyam.core.IamDataFrame'> ...
     """
 
