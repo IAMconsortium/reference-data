@@ -1,6 +1,3 @@
-# raw data files
-reference_data/raw/**/*.csv
-
 # extras
 *~
 ~*
@@ -11,6 +8,9 @@ reference_data/raw/**/*.csv
 *pdf
 *zip
 *json
+
+# processed data files shipped with the package
+!reference_data/data/*.csv
 
 # Apple file system
 *.DS_STORE
