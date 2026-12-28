@@ -1,0 +1,53 @@
+[project]
+name = "reference-data"
+dynamic = ["version"]
+description = "Reference data in the IAMC format for scenario evaluation and diagnostics"
+authors = [
+    {name = "Daniel Huppmann", email = "huppmann@iiasa.ac.at"}
+]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.11, <3.15"
+dependencies = ["pyam-iamc", "pydantic>=2"]
+
+[tool.poetry]
+packages = [{include = "reference_data"}]
+exclude = ["reference_data/raw", "**/*.ipynb"]
+requires-poetry = ">=2.0,<3.0"
+version = "0.0.0"
+
+[project.urls]
+homepage = "https://scenariocompass.org"
+repository = "https://github.com/IAMconsortium/reference-data"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "^0.15.0"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^9.0.2"
+
+[tool.poetry.group.notebooks]
+optional = true
+
+[tool.poetry.group.notebooks.dependencies]
+nomenclature-iamc = "*"
+
+[tool.poetry.requires-plugins]
+poetry-dynamic-versioning = { version = ">=1.7.0,<2.0.0", extras = ["plugin"] }
+
+[tool.poetry-dynamic-versioning]
+bump = true
+enable = true
+style = "pep440"
+vcs = "git"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0", "poetry-dynamic-versioning>=1.7,<2.0.0"]
+build-backend = "poetry_dynamic_versioning.backend"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["C9", "E", "F", "I", "W"]
